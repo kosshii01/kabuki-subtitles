@@ -181,13 +181,16 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
         if mode=='dual':
             if not row['meaning'].strip():
                 continue
-            body=escape(row['modern']) + r'\N{\fs36\c&HFFFFFF&}' + escape(row['meaning'])
+            body=r'{\fs44\b1}'+escape(row['modern']) + r'\N{\fs37\b0\c&HFFFFFF&}' + escape(row['meaning'])
         else:
             body=escape(row[mode])
         if not body:
             continue
         body=r'{\fs32}【'+('推定：' if row['status']=='estimated' else '')+escape(row['speaker'])+r'】{\fs48}\N'+body
-        header+=f"Dialogue: 0,{timecode(row['start'])},{timecode(row['end'])},{styles[row['speaker']]},,0,0,0,,{body}\n"
+        end=row['end']
+        if row['status']=='estimated':
+            end=min(end,row['start']+max(4.5,min(12.0,(len(row['modern'])+len(row['meaning']))/7.0)))
+        header+=f"Dialogue: 0,{timecode(row['start'])},{timecode(end)},{styles[row['speaker']]},,0,0,0,,{body}\n"
     return header
 
 def align(args):

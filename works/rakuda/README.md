@@ -17,10 +17,11 @@
 | [ocr_raw.txt](texts/ocr_raw.txt) | 提供された7コマのOCRテキストを順番に結合（改行正規化・コマ間空行追加のみ） |
 | [original.txt](texts/original.txt) | 台詞抽出・旧字体旧仮名の暫定校訂（舞台指示は省略。画像全行照合未完） |
 | [modern.txt](texts/modern.txt) | 新字体・現代仮名遣いの暫定版。口調を保持（意訳ではない） |
-| [parallel.md](texts/parallel.md) | 台詞単位の原文・現代仮名遣い対照 |
-| [dialogue.csv](texts/dialogue.csv) | 台詞ID・人物・原文・現代仮名遣い・意訳欄（未記入） |
+| [translation.txt](texts/translation.txt) | 全532台詞区間の現代語意訳（AIによる初稿・要校閲） |
+| [parallel.md](texts/parallel.md) | 台詞単位の原文・現代仮名遣い・現代語意訳対照 |
+| [dialogue.csv](texts/dialogue.csv) | 台詞ID・人物・原文・現代仮名遣い・意訳欄（全532区間記入済み） |
 
-原典OCRの誤認識・段組による順序乱れが残る。校訂は暫定で、原画像との全行再照合・現代語意訳は未完。現代公演独自の追加台詞は公開しない。
+原典OCRの誤認識・段組による順序乱れが残る。校訂は暫定で、原画像との全行再照合・現代語意訳の校閲は未完。現代公演独自の追加台詞は公開しない。
 
 ## 公演別字幕
 
@@ -28,11 +29,20 @@
 
 | 公演 | 台本照合候補 | 推定を含む字幕 | 原文 | 現代仮名遣い |
 | --- | ---: | ---: | --- | --- |
-| 2016年（市川染五郎・尾上松緑） | 175/532 | 526/532 | [照合候補](subtitles/2016/original.ass) / [推定混在](subtitles/2016/original-estimated.ass) | [照合候補](subtitles/2016/modern.ass) / [推定混在](subtitles/2016/modern-estimated.ass) |
-| 2021年（中村芝翫・片岡愛之助） | 121/532 | 518/532 | [照合候補](subtitles/2021/original.ass) / [推定混在](subtitles/2021/original-estimated.ass) | [照合候補](subtitles/2021/modern.ass) / [推定混在](subtitles/2021/modern-estimated.ass) |
+| 2016年（市川染五郎・尾上松緑） | 183/532 | 526/532 | [照合候補](subtitles/2016/original.ass) / [推定混在](subtitles/2016/original-estimated.ass) | [照合候補](subtitles/2016/modern.ass) / [推定混在](subtitles/2016/modern-estimated.ass) |
+| 2021年（中村芝翫・片岡愛之助） | 128/532 | 518/532 | [照合候補](subtitles/2021/original.ass) / [推定混在](subtitles/2021/original-estimated.ass) | [照合候補](subtitles/2021/modern.ass) / [推定混在](subtitles/2021/modern-estimated.ass) |
 
 - 普通のASSは文字一致率0.55以上等の規則を通った候補のみ（聴取確認済みという意味ではない）。
 - estimated版は未照合台詞を場面時刻と既存候補の間に配置した参考版。推定箇所には画面上で「推定」と表示する。公演実際の台詞・映像に合わない場合がある。
 - review.csv、estimated-review.csvには各台詞の候補時間・文字一致率・採否を収録。anchors.jsonは照合に使用した概算場面境界。文字一致率は認識正解率ではない。
 - 2021年の終幕は原典と異なる可能性があるため末尾の一部を字幕に含めていない。
-- 字幕のテキストは原典由来。公演録音、映像、Whisper認識本文は非公開。現代語意訳の字幕は未作成。
+- 字幕のテキストは原典由来。公演録音、映像、Whisper認識本文は非公開。現代語意訳と併記字幕を追加した。
+
+## 意訳・併記字幕（原典ベース）
+
+| 公演 | 意訳のみ（推定混在） | 現代仮名遣い＋意訳（推定混在） |
+| --- | --- | --- |
+| 2016 | [ASS](subtitles/2016/meaning-estimated.ass) | [ASS](subtitles/2016/dual-estimated.ass) |
+| 2021 | [ASS](subtitles/2021/meaning-estimated.ass) | [ASS](subtitles/2021/dual-estimated.ass) |
+
+一致候補のみの meaning.ass / dual.ass も同梱。いずれも原典台本に基づくもので、実際の公演固有の台詞の逐語再現ではない。
