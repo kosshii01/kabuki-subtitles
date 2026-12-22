@@ -1,0 +1,15 @@
+private/
+output/
+.venv/
+__pycache__/
+*.wav
+*.mp4
+*.m4a
+*.mp3
+*.mkv
+*.whisper.json
+*.ass
+*.srt
+review.csv
+!works/**/subtitles/**/*.ass
+!works/**/subtitles/**/review.csv
