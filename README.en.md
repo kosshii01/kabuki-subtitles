@@ -6,4 +6,4 @@ An independent digital archive and subtitle-making project for Japanese traditio
 - [Rakuda source, preliminary transcription, and subtitle drafts](works/rakuda/README.md)
 - [Local GPU transcription and alignment tool](docs/tools.md)
 
-Historical OCR is preserved separately from editorial drafts. Subtitle timings are unverified candidates or explicitly marked estimates, not production transcripts. Modern Japanese paraphrases are provided for all 532 script dialogue units; editorial verification remains pending. Recordings and full performance ASR transcripts are not distributed.
+Historical OCR is preserved separately from editorial drafts. Subtitle timings are unverified candidates or explicitly marked estimates, not production transcripts. Modern Japanese paraphrases are provided for all 532 script dialogue units; editorial verification remains pending. Audio and video recordings are not distributed. The uncorrected Windows Whisper transcript text and original word-timestamp JSON are available in the [transcripts folder](works/rakuda/transcripts/), separate from the historical text and subtitle drafts.
